@@ -1,5 +1,9 @@
 # Button & Broom — Harborlight Curling
 
+[![make.fun · best-curling-game-20261228-2125](https://make.fun/badge/best-curling-game-20261228-2125.svg)](https://make.fun/bounty/best-curling-game-20261228-2125?utm_source=github&utm_medium=readme&utm_campaign=best-curling-game-20261228-2125)
+[![rank](https://make.fun/badge/best-curling-game-20261228-2125/bento14/curling-game-2125/rank.svg)](https://make.fun/bounty/best-curling-game-20261228-2125/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-curling-game-20261228-2125)
+[![reward](https://make.fun/badge/best-curling-game-20261228-2125/bento14/curling-game-2125/reward.svg)](https://make.fun/bounty/best-curling-game-20261228-2125?utm_source=github&utm_medium=readme&utm_campaign=best-curling-game-20261228-2125)
+
 ![JavaScript](https://img.shields.io/badge/javascript-ES%20modules-yellow)
 ![Canvas](https://img.shields.io/badge/render-canvas%202D-blue)
 ![Offline](https://img.shields.io/badge/network-none-green)
@@ -49,4 +53,4 @@ python3 -m http.server 8080
 `render-rink`, `hud-scoreboard`, `overlays`, `sound-rink`,
 `screenshot-scenes`, `main`.
 
-A make.fun bounty entry: https://make.fun/c/best-curling-game-20261228-2125
+A make.fun bounty entry: https://make.fun/bounty/best-curling-game-20261228-2125
