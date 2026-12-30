@@ -45,3 +45,19 @@ Judge view = contact sheet (cover 768x480, rest small) + short source outline.
 - Physics probes: draw/guard/takeout stops, takeout removes shot rock and the
   thrown stone stays; scoring/blank/steal logic unit-checked in Node.
 - Screenshots eyeballed at full size and contact-sheet size before push.
+
+## v2 upgrade (round 1 rank 2469, far outside paid 50 — judge-visible rebuild)
+Directions compared: (A) bigger stones/house only — helps readability but the
+sheet still reads empty; (B) arena + people (crowd, bunting, sponsor boards,
+sweepers/skip/thrower as curlers) — completeness the judge can see;
+(C) broadcast shot callouts + measured distance-to-button labels;
+(D) denser staged scenes (10-11 stones, takeout closer to impact).
+Chosen: B+C+D with A's bolder stones/house, physics and rules untouched.
+3x analysis: (1) criteria — sheet/house/both teams/brush trail/end/hammer/
+score now joined by people, crowd and a named shot in every frame;
+(2) differentiation — a living arena and measured counting stones vs the
+usual lone-stone-on-ice; (3) weaknesses fixed — pale empty ice, popsicle
+brooms, no players, end panel hiding the house.
+3x file review: compliance (static, no network, vendor unchanged), entry
+files (new curlers.js one job, node --check clean), package (README/badges,
+4 fresh real renders, blind A/B vs v1 before submit).
