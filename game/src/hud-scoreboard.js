@@ -116,5 +116,21 @@ export function drawEndScoresStrip(ctx, match) {
   }
 }
 
+// Big broadcast-style callout over the ice naming the shot in flight, so a
+// shrunk screenshot still says what kind of curling is happening.
+export function drawShotCallout(ctx, call, teamId) {
+  if (!call) return;
+  const info = TEAMS[teamId] || TEAMS.ember;
+  ctx.save();
+  ctx.font = "900 34px Georgia";
+  const w = ctx.measureText(call).width + 56;
+  ctx.fillStyle = info.main; ctx.beginPath();
+  ctx.roundRect(640 - w / 2, 168, w, 52, 14); ctx.fill();
+  ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 3; ctx.stroke();
+  ctx.fillStyle = "#ffffff"; ctx.textAlign = "center";
+  ctx.fillText(call, 640, 205);
+  ctx.restore();
+}
+
 export function sweepStrength(sweeping) { return sweeping ? 1 : 0.35; }
 export function gaugeFraction(speed) { return clamp((speed - WEIGHT.min) / (WEIGHT.max - WEIGHT.min), 0, 1); }
