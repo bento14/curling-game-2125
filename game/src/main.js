@@ -8,7 +8,8 @@ import { planAiShot } from "./ai-skip.js";
 import { advanceAfterStone, newMatch, nextEnd, startEnd, stonesInHand } from "./match-state.js";
 import { bindInput, makeAim } from "./input-actions.js";
 import { drawAimPreview, drawHarborBackdrop, drawImpactRipples, drawSheet, drawStone } from "./render-rink.js";
-import { drawCallBanner, drawEndScoresStrip, drawScoreboard, drawSweepMeter, drawWeightGauge } from "./hud-scoreboard.js";
+import { drawCallBanner, drawEndScoresStrip, drawScoreboard, drawShotCallout, drawSweepMeter, drawWeightGauge } from "./hud-scoreboard.js";
+import { drawCurler, drawSkipAtHouse, drawWaitingCurlers } from "./curlers.js";
 import { drawEndSummary, drawHelp, drawMatchOver, drawTitle } from "./overlays.js";
 import { makeRinkSound } from "./sound-rink.js";
 import { stageScreenshotScene } from "./screenshot-scenes.js";
@@ -138,14 +139,33 @@ function render() {
   drawHarborBackdrop(ctx, clock);
   drawSheet(ctx);
   drawBrushTrail(ctx, trail);
+  drawWaitingCurlers(ctx, clock);
   const counters = new Set(countingStones(match.stones).stones.map((s) => s.id));
   const shot = shotRock(match.stones);
   const ordered = [...match.stones].sort((a, b) => a.y - b.y);
   for (const stone of ordered) {
-    drawStone(ctx, stone, { counting: counters.has(stone.id), shot: shot && stone.id === shot.id });
+    const dist = Math.round(Math.hypot(stone.x - HOUSE.x, stone.y - HOUSE.y) / 4);
+    drawStone(ctx, stone, { counting: counters.has(stone.id), shot: shot && stone.id === shot.id,
+      distLabel: shot && stone.id === shot.id ? `${dist}″ to button` : null });
+  }
+  // The defending skip stands in the house holding the broom target; the
+  // thrower lunges out of the hack while aiming.
+  const defending = match.turn === "ember" ? "frost" : "ember";
+  drawSkipAtHouse(ctx, HOUSE.x + 102, HOUSE.y - 96, defending, clock);
+  if (match.phase === "aim" || match.phase === "title") {
+    drawCurler(ctx, HACK.x - 6, HACK.y + 52, "ember", { lean: 0.42, facing: 1, variant: 0 });
+    drawStone(ctx, { x: HACK.x, y: HACK.y, angle: 0.4, team: "ember", live: true }, {});
   }
   if (activeStone && sweepingNow && stoneSpeed(activeStone) > 25) {
-    drawSweepers(ctx, activeStone, activeStone.team === "ember" ? "#e4572e" : "#1b8fa8", clock);
+    drawSweepers(ctx, activeStone, activeStone.team, clock);
+  }
+  if (match.phase === "sliding" && activeStone) {
+    const speed = stoneSpeed(activeStone);
+    const named = `${match.message} ${match.lastCall}`.toUpperCase();
+    const call = speed > 430 || named.includes("TAKEOUT") ? "💥 TAKEOUT!"
+      : named.includes("GUARD") && !named.includes("DRAW") ? "🛡️ GUARD UP"
+      : "🎯 DRAW TO THE BUTTON";
+    drawShotCallout(ctx, call, activeStone.team);
   }
   if (match.phase === "aim" && preview) drawAimPreview(ctx, preview.path, aim.spin);
   drawImpactRipples(ctx, ripples);
