@@ -35,6 +35,9 @@ export function stageScreenshotScene(name, match, aim, trail, ripples) {
     place(match, "frost", 952, 338, 2.8);
     place(match, "ember", 892, 386, 0.9);            // centre guard
     place(match, "frost", 884, 300, 1.7);
+    place(match, "frost", 1010, 452, 0.2);
+    place(match, "ember", 1092, 352, 2.4);
+    place(match, "frost", 918, 462, 1.0);
     const moving = place(match, "ember", 742, 352, 1.1);
     moving.vx = 315; moving.vy = 26; moving.spin = 1; moving.swept = true; moving.moving = true;
     match.thrown.ember = 6; match.phase = "sliding"; match.turn = "ember";
@@ -49,6 +52,9 @@ export function stageScreenshotScene(name, match, aim, trail, ripples) {
     place(match, "ember", 1004, 420, 0.8);
     place(match, "frost", 976, 344, 1.9);
     place(match, "ember", 896, 318, 0.3);
+    place(match, "frost", 1086, 430, 1.5);
+    place(match, "ember", 946, 452, 2.2);
+    place(match, "frost", 900, 410, 0.7);
     match.phase = "aim"; match.turn = "ember";
     aim.speed = 398; aim.spin = 1; aim.angle = -0.018; aim.call = "DRAW";
     match.message = "Your stone — draw to the button";
@@ -61,12 +67,14 @@ export function stageScreenshotScene(name, match, aim, trail, ripples) {
     place(match, "ember", 1078, 428, 0.5);
     place(match, "frost", 986, 448, 1.4);
     place(match, "ember", 952, 296, 2.9);
-    const moving = place(match, "ember", 902, 370, 0.2);
+    place(match, "frost", 1098, 330, 0.9);
+    place(match, "ember", 1002, 478, 1.8);
+    const moving = place(match, "ember", 958, 366, 0.2);
     moving.vx = 468; moving.vy = 34; moving.spin = -1; moving.swept = true; moving.moving = true;
     match.thrown.ember = 7; match.phase = "sliding"; match.turn = "ember";
     match.message = "TAKEOUT WEIGHT — sweeping to hold the line!";
     match.lastCall = "Hit and roll: remove shot rock, stay for two";
-    layTrail(trail, 430, 866, 24);
+    layTrail(trail, 430, 922, 24);
     ripples.push({ x: 1012, y: 380, life: 0.75 }, { x: 1012, y: 380, life: 0.45 });
     return { frozen: true, sweeping: true, activeStone: moving };
   }
