@@ -53,14 +53,19 @@ export function drawHelp(ctx) {
 
 export function drawEndSummary(ctx, match) {
   const last = match.endScores[match.endScores.length - 1];
-  panel(ctx, 310, 196, 580, 300);
-  centered(ctx, `END ${last.end} COMPLETE`, 256, "900 36px Georgia", "#ffd98a");
-  centered(ctx, last.headline || match.message, 302, "900 22px Georgia",
+  // Panel sits left of the house so the counting stones stay visible.
+  panel(ctx, 150, 210, 540, 292);
+  const cx = 420;
+  const at = (text, y, font, color = "#ffffff") => {
+    ctx.textAlign = "center"; ctx.font = font; ctx.fillStyle = color; ctx.fillText(text, cx, y);
+  };
+  at(`END ${last.end} COMPLETE`, 268, "900 36px Georgia", "#ffd98a");
+  at(last.headline || match.message, 314, "900 22px Georgia",
     last.scorer ? TEAMS[last.scorer].light : "#ffffff");
-  centered(ctx, `EMBER ${match.score.ember}  —  ${match.score.frost} FROST`, 356, "900 42px Georgia");
-  centered(ctx, match.extraEnd ? "Tied — one extra end decides it!"
-    : `Hammer next end: ${TEAMS[match.hammer].name} 🔨`, 402, "800 20px Georgia", "#ffe9b8");
-  centered(ctx, "CLICK or ENTER for the next end", 456, "900 19px Georgia", "#7be495");
+  at(`EMBER ${match.score.ember}  —  ${match.score.frost} FROST`, 368, "900 42px Georgia");
+  at(match.extraEnd ? "Tied — one extra end decides it!"
+    : `Hammer next end: ${TEAMS[match.hammer].name} 🔨`, 414, "800 20px Georgia", "#ffe9b8");
+  at("CLICK or ENTER for the next end", 464, "900 19px Georgia", "#7be495");
 }
 
 export function drawMatchOver(ctx, match) {
