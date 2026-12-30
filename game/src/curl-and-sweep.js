@@ -2,6 +2,7 @@
 // pebble ahead of it, cutting friction and straightening the line. The brush trail
 // is real game state — a ribbon of polished ice that fades behind the sweepers.
 import { clamp } from "./sheet-geometry.js";
+import { drawBroom, drawCurler } from "./curlers.js";
 
 export const ICE = { friction: 86, sweptFriction: 50, curl: 15.5, stopSpeed: 7 };
 
@@ -67,26 +68,23 @@ export function drawBrushTrail(ctx, trail) {
   ctx.restore();
 }
 
-export function drawSweepers(ctx, stone, teamColor, time) {
-  // Two brush heads scrubbing just ahead of the stone, handles angled back.
+export function drawSweepers(ctx, stone, teamId, time) {
+  // Two sweepers running with the stone, bodies leaning into the stride,
+  // brooms scrubbing the ice just ahead of it — the brush trail behind them
+  // is the polished lane they have just made.
   const speed = Math.hypot(stone.vx, stone.vy);
   if (speed < 20) return;
   const ux = stone.vx / speed, uy = stone.vy / speed;
   const px = -uy, py = ux;
-  ctx.save();
+  const angle = Math.atan2(uy, ux);
   for (const side of [-1, 1]) {
-    const scrub = Math.sin(time * 26 + side * 2.1) * 9;
-    const bx = stone.x + ux * 42 + px * (side * 24 + scrub);
-    const by = stone.y + uy * 42 + py * (side * 24 + scrub);
-    ctx.strokeStyle = "#7a4a21"; ctx.lineWidth = 5; ctx.lineCap = "round";
-    ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx - ux * 58 + px * side * 26, by - uy * 58 + py * side * 26); ctx.stroke();
-    ctx.save();
-    ctx.translate(bx, by); ctx.rotate(Math.atan2(uy, ux));
-    ctx.fillStyle = teamColor;
-    ctx.beginPath(); ctx.roundRect(-7, -22, 14, 44, 6); ctx.fill();
-    ctx.fillStyle = "rgba(255,255,255,.85)";
-    for (let i = -18; i <= 18; i += 6) ctx.fillRect(-7, i, 14, 2.4);
-    ctx.restore();
+    const scrub = Math.sin(time * 13 + side * 2.4);
+    const headX = stone.x + ux * 46 + px * (side * 17 + scrub * 8);
+    const headY = stone.y + uy * 46 + py * (side * 17 + scrub * 8);
+    const bodyX = stone.x + ux * 6 + px * side * 52;
+    const bodyY = stone.y + uy * 6 + py * side * 52;
+    drawBroom(ctx, bodyX + ux * 20, bodyY + uy * 20, headX, headY, teamId, angle);
+    drawCurler(ctx, bodyX, bodyY, teamId,
+      { lean: 0.32, facing: ux >= 0 ? 1 : -1, scrub, variant: side > 0 ? 0 : 2 });
   }
-  ctx.restore();
 }
