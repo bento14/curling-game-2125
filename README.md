@@ -11,8 +11,13 @@
 
 A complete, original curling game that runs offline in a desktop browser from
 static files. You skip **Ember** against the **Frost** AI skip on the
-Harborlight sheet — a top-down rink with lanterns, pine boards, pebbled ice,
-the house, hog lines and a free guard zone.
+Harborlight sheet — a top-down arena with a crowd in the stands, bunting,
+sponsor boards, lanterns and pine boards around floodlit pebbled ice, the
+house, hog lines and a free guard zone. The curlers are on the ice with you:
+two sweepers run with every stone, the defending skip stands in the house
+holding the broom target, the thrower lunges out of the hack, and a
+broadcast callout names each shot in flight while counting stones show their
+measured distance to the button.
 
 ## Play
 
@@ -49,8 +54,8 @@ python3 -m http.server 8080
 ## Source layout
 
 `game/src/` splits one job per file: `sheet-geometry`, `stone-physics`,
-`curl-and-sweep`, `scoring-hammer`, `ai-skip`, `match-state`, `input-actions`,
-`render-rink`, `hud-scoreboard`, `overlays`, `sound-rink`,
-`screenshot-scenes`, `main`.
+`curl-and-sweep`, `curlers` (the people on the ice), `scoring-hammer`,
+`ai-skip`, `match-state`, `input-actions`, `render-rink`, `hud-scoreboard`,
+`overlays`, `sound-rink`, `screenshot-scenes`, `main`.
 
 A make.fun bounty entry: https://make.fun/bounty/best-curling-game-20261228-2125
