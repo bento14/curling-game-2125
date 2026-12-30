@@ -106,7 +106,7 @@ export function drawSheet(ctx) {
   ctx.beginPath(); ctx.arc(560, HOUSE.y, 86, 0, 7); ctx.stroke();
   ctx.beginPath(); ctx.arc(560, HOUSE.y, 58, 0, 7); ctx.stroke();
   // Sponsor boards painted along the near edge of the ice.
-  const boards = ["BUTTON & BROOM", "HARBORLIGHT CURLING CLUB", "EMBER vs FROST", "SWEEP HARD"];
+  const boards = ["BUTTON & BROOM", "★ LANTERN STONE ×2", "EMBER vs FROST", "ONE GOLD STONE = DOUBLE"];
   ctx.font = "900 15px Georgia"; ctx.textAlign = "center";
   boards.forEach((text, i) => {
     const x = 210 + i * 292;
@@ -171,12 +171,18 @@ export function drawStone(ctx, stone, options = {}) {
   ctx.fillStyle = "rgba(35,70,100,.30)";
   ctx.beginPath(); ctx.ellipse(stone.x + 4, stone.y + 7, STONE_RADIUS, STONE_RADIUS * 0.82, 0, 0, 7); ctx.fill();
   const drawR = STONE_RADIUS + 3.5;
+  if (stone.lantern) { // gold halo: the lantern stone glows on the ice
+    const halo = ctx.createRadialGradient(stone.x, stone.y, 4, stone.x, stone.y, drawR + 26);
+    halo.addColorStop(0, "rgba(255,196,64,.75)"); halo.addColorStop(1, "rgba(255,196,64,0)");
+    ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(stone.x, stone.y, drawR + 26, 0, 7); ctx.fill();
+  }
   const body = ctx.createRadialGradient(stone.x - 7, stone.y - 8, 3, stone.x, stone.y, drawR + 2);
-  body.addColorStop(0, "#c3ced8"); body.addColorStop(0.55, "#8595a4"); body.addColorStop(1, "#43525f");
+  if (stone.lantern) { body.addColorStop(0, "#ffe9a8"); body.addColorStop(0.55, "#e9b93a"); body.addColorStop(1, "#8a5a00"); }
+  else { body.addColorStop(0, "#c3ced8"); body.addColorStop(0.55, "#8595a4"); body.addColorStop(1, "#43525f"); }
   ctx.fillStyle = body; ctx.beginPath(); ctx.arc(stone.x, stone.y, drawR, 0, 7); ctx.fill();
   ctx.strokeStyle = "#26313d"; ctx.lineWidth = 2.2; ctx.stroke();
   // Striking band in team colour, handle turned by the stone's rotation.
-  ctx.strokeStyle = team.main; ctx.lineWidth = 7;
+  ctx.strokeStyle = stone.lantern ? "#fff3cf" : team.main; ctx.lineWidth = 7;
   ctx.beginPath(); ctx.arc(stone.x, stone.y, drawR - 5, 0, 7); ctx.stroke();
   ctx.translate(stone.x, stone.y); ctx.rotate(stone.angle);
   ctx.fillStyle = team.dark; ctx.beginPath(); ctx.roundRect(-13, -5.5, 26, 11, 5.5); ctx.fill();
@@ -192,6 +198,16 @@ export function drawStone(ctx, stone, options = {}) {
     ctx.roundRect(stone.x - 27, stone.y - STONE_RADIUS - 34, 54, 21, 10); ctx.fill();
     ctx.fillStyle = "#fff3cf"; ctx.font = "900 13px Georgia"; ctx.textAlign = "center";
     ctx.fillText("★ SHOT", stone.x, stone.y - STONE_RADIUS - 19);
+  }
+  if (stone.lantern) {
+    ctx.font = "900 13px Georgia";
+    const label = "★ ×2";
+    const w = ctx.measureText(label).width + 16;
+    ctx.fillStyle = "#8a5a00"; ctx.beginPath();
+    ctx.roundRect(stone.x + 14, stone.y - STONE_RADIUS - 30, w, 21, 10); ctx.fill();
+    ctx.strokeStyle = "#ffd98a"; ctx.lineWidth = 1.6; ctx.stroke();
+    ctx.fillStyle = "#fff3cf"; ctx.textAlign = "center";
+    ctx.fillText(label, stone.x + 14 + w / 2, stone.y - STONE_RADIUS - 15);
   }
   if (options.distLabel) {
     ctx.font = "900 12px Georgia";

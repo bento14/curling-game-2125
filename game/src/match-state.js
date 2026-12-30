@@ -12,6 +12,7 @@ export function newMatch(totalEnds = 4) {
     score: { ember: 0, frost: 0 }, endScores: [],
     stones: [], thrown: { ember: 0, frost: 0 }, turn: "ember",
     message: "", lastCall: "", winner: null, extraEnd: false,
+    lanternUsed: { ember: false, frost: false }, // one gold lantern stone per team per end
   };
 }
 
@@ -23,6 +24,7 @@ export function endIsFinished(match) {
 export function startEnd(match) {
   match.stones = [];
   match.thrown = { ember: 0, frost: 0 };
+  match.lanternUsed = { ember: false, frost: false };
   match.turn = otherTeam(match.hammer); // non-hammer throws first, hammer throws last
   match.phase = match.turn === "ember" ? "aim" : "ai";
   match.message = `End ${match.end} — ${match.hammer.toUpperCase()} holds the hammer`;

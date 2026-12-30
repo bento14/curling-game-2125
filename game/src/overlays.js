@@ -14,16 +14,15 @@ function centered(ctx, text, y, font, color = "#ffffff") {
 export function drawTitle(ctx, match) {
   panel(ctx, 290, 168, 700, 392);
   centered(ctx, "BUTTON & BROOM", 238, "900 58px Georgia", "#ffd98a");
-  centered(ctx, "Harborlight Curling Club — Ember (you) vs Frost (AI skip)", 274, "italic 19px Georgia", "#a9bfd2");
+  centered(ctx, "★ LANTERN STONE — one gold stone per team counts DOUBLE", 274, "900 20px Georgia", "#ffd98a");
   const lines = [
-    "Draw to the button. Guard your shot rock. Take out theirs.",
-    "Only the team holding shot rock scores — hammer throws last.",
-    "",
-    "Mouse aim · wheel / W-S weight · Q-E in/out turn",
-    "SPACE deliver, then HOLD to sweep: sweeping cuts friction",
-    "and straightens the curl. 1 draw · 2 guard · 3 takeout",
-    "",
-    `Match: ${match.totalEnds} ends, 8 stones each per end  (F changes ends)`,
+    "Each end you hold ONE gold lantern stone. Press L to light it:",
+    "if it is counting at the end it scores 2, not 1. Guard yours,",
+    "take out theirs. Only shot-rock's team scores — hammer last.",
+    "Mouse aim · wheel / W-S weight (5 zones) · Q-E in/out turn",
+    "SPACE deliver, then HOLD to sweep. 1 draw · 2 guard · 3 takeout",
+    `16 stones an end · 2 lantern stones · AI simulates 1,430 shots`,
+    `Match: ${match.totalEnds} ends  (F changes ends: 2 / 4 / 6)`,
   ];
   lines.forEach((line, i) => centered(ctx, line, 318 + i * 27, i < 2 ? "700 19px Georgia" : "600 17px Georgia",
     i < 2 ? "#ffffff" : "#cfe0ee"));
@@ -41,6 +40,11 @@ export function drawHelp(ctx) {
     "CURL: a turning stone bends late as it slows. Aim wide,",
     "let the turn bring it home. SWEEPING polishes the ice:",
     "less friction, straighter line — hurry hard to hold weight.",
+    "",
+    "★ LANTERN STONE: one gold stone per team per end. L lights",
+    "your next stone (your last stone lights itself). Counting at",
+    "the end, gold scores 2 — so guard it, freeze on it, take",
+    "theirs out. The Frost skip hunts your gold the same way.",
     "",
     "Free guard zone: before the 6th stone, an opponent guard",
     "cannot be removed from play. Hog line: a stone that stops",
@@ -60,7 +64,7 @@ export function drawEndSummary(ctx, match) {
     ctx.textAlign = "center"; ctx.font = font; ctx.fillStyle = color; ctx.fillText(text, cx, y);
   };
   at(`END ${last.end} COMPLETE`, 268, "900 36px Georgia", "#ffd98a");
-  at(last.headline || match.message, 314, "900 22px Georgia",
+  at(last.headline || match.message, 314, `900 ${(last.headline || "").length > 38 ? 17 : 22}px Georgia`,
     last.scorer ? TEAMS[last.scorer].light : "#ffffff");
   at(`EMBER ${match.score.ember}  —  ${match.score.frost} FROST`, 368, "900 42px Georgia");
   at(match.extraEnd ? "Tied — one extra end decides it!"

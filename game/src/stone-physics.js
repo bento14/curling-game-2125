@@ -7,7 +7,7 @@ export const FIXED_STEP = 1 / 120;
 
 export function makeStone(team, x, y) {
   return { team, x, y, vx: 0, vy: 0, spin: 0, angle: 0, live: true, moving: false,
-           swept: false, thrown: false, id: Math.random().toString(36).slice(2, 8) };
+           swept: false, thrown: false, lantern: false, id: Math.random().toString(36).slice(2, 8) };
 }
 
 export function stoneSpeed(stone) { return Math.hypot(stone.vx, stone.vy); }

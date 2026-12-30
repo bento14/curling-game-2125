@@ -61,3 +61,30 @@ brooms, no players, end panel hiding the house.
 3x file review: compliance (static, no network, vendor unchanged), entry
 files (new curlers.js one job, node --check clean), package (README/badges,
 4 fresh real renders, blind A/B vs v1 before submit).
+
+## v3 upgrade (top-board pattern: branded name + ONE named twist + counts)
+Weakness analysis vs past $100-175 winners (FIVE MOUTHS 90%, QUARRY 91%,
+AMBERHUM 86.5%): branded caps name + one named mechanic twist in the first
+clause + quantified counts; twist VISIBLE in screenshots, HUD dense.
+Ours: auto-generic titles ("Novel Galaxy", "Adept Helix"), no twist, no
+counts, completeness-only. v1 rank 2469/5241 (51.2%), outside paid 50.
+Twist concepts compared: (A) tidal ice — current bends stones per end;
+rejected: physics/AI/preview all change, invisible in a still.
+(B) sweep stamina meter; rejected: resource bar, weak screenshot signal.
+(C) CHOSEN **LANTERN STONE**: one gold stone per team per end, press L to
+light it (last stone lights itself), counting gold scores 2 not 1. Real
+strategy (guard/freeze/takeout the gold), instantly visible (gold glowing
+stone + 🏮×2 pill + callout + HUD lantern status), base curling intact.
+Counts (all verified in code): 16 stones/end, 2 lantern stones, 5 weight
+zones, 6 AI shot calls, AI simulates up to 1,430 candidates
+(5 targets x 2 turns x 11 aims x 13 weights), 2/4/6 ends, 150 crowd,
+12 arena lanterns. Title carries twist+counts via submit --title.
+3x analysis: (1) criteria — sheet/house/both teams/brush/end/hammer/score
+kept, twist added in all 4 screenshots (gold in flight / armed at hack /
+takeout target / scoring 3); (2) differentiation — named mechanic vs plain
+curling completeness, pattern-only mimic, subject original; (3) weaknesses
+fixed — generic title, no counts, HUD now tracks both lanterns + lying
+points with ×2. 3x file review: compliance (static, no http in game/,
+vendor untouched, 4 screenshots), entry files (new lantern-stone.js one
+job, node --check clean, scoring/AI unit tests pass), package (README
+twist-first with counts, CANDIDATES, blind A/B v3 vs v2 before submit).

@@ -1,4 +1,6 @@
-// Button & Broom — Harborlight Curling (Node 22, standard library only).
+// BUTTON & BROOM: LANTERN STONE — one gold stone per team counts double
+// (16 stones an end, 2 lantern stones, 5 weight zones, 6 AI shot calls,
+// AI simulates up to 1,430 candidate shots). Node 22, standard library only.
 // The game is this directory's game/ folder: plain static files a desktop browser
 // loads offline (game/index.html and its ES modules, no library, no network).
 // This program hands it in: it copies game/ and screenshots/ from beside this

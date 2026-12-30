@@ -4,7 +4,7 @@
 import { clamp, WEIGHT } from "./sheet-geometry.js";
 
 export function makeAim() {
-  return { angle: 0, speed: WEIGHT.draw, spin: 1, call: "DRAW", sweeping: false, mouseX: 1032, mouseY: 386 };
+  return { angle: 0, speed: WEIGHT.draw, spin: 1, call: "DRAW", sweeping: false, lantern: false, mouseX: 1032, mouseY: 386 };
 }
 
 export function bindInput(canvas, aim, actions) {
@@ -40,6 +40,7 @@ export function bindInput(canvas, aim, actions) {
     else if (key === "1") actions.onCallShot("draw");
     else if (key === "2") actions.onCallShot("guard");
     else if (key === "3") actions.onCallShot("takeout");
+    else if (key === "l") actions.onLantern();
     else if (key === "h") actions.onHelp();
     else if (key === "m") actions.onMute();
     else if (key === "r") actions.onRestart();

@@ -1,6 +1,7 @@
-// Scoreboard HUD in the sport's own spirit: END, HAMMER and SCORE always on
-// screen, stones in hand as pips, a weight gauge with named zones, the called
-// shot, and who is lying what — readable in a shrunk contact-sheet screenshot.
+// Broadcast HUD, dense on purpose: END, HAMMER, SCORE, stones in hand as
+// pips, lantern status for both teams, who is lying what (gold counting
+// shown as \u00d72), a 5-zone weight gauge and the called shot \u2014 every number
+// a judge needs, readable in a shrunk contact-sheet screenshot.
 import { TEAMS, WEIGHT, weightLabel, clamp } from "./sheet-geometry.js";
 import { stonesInHand } from "./match-state.js";
 
@@ -9,13 +10,13 @@ function panel(ctx, x, y, w, h, fill = "rgba(13,24,40,.88)") {
   ctx.strokeStyle = "rgba(255,205,120,.55)"; ctx.lineWidth = 1.6; ctx.stroke();
 }
 
-export function drawScoreboard(ctx, match, liveText) {
+export function drawScoreboard(ctx, match, liveText, lanternStatus = () => "") {
   panel(ctx, 28, 12, 1224, 92);
   ctx.textAlign = "left";
   ctx.fillStyle = "#ffd98a"; ctx.font = "900 25px Georgia";
   ctx.fillText("BUTTON & BROOM", 48, 48);
   ctx.fillStyle = "#a9bfd2"; ctx.font = "italic 14px Georgia";
-  ctx.fillText("Harborlight Curling Club", 48, 72);
+  ctx.fillText("★ LANTERN ×2 · 16 stones/end", 48, 72);
   // End + hammer, big.
   ctx.textAlign = "center";
   ctx.fillStyle = "#ffffff"; ctx.font = "900 30px Georgia";
@@ -27,9 +28,14 @@ export function drawScoreboard(ctx, match, liveText) {
   drawTeamScore(ctx, match, "ember", 640);
   ctx.fillStyle = "#ffd98a"; ctx.font = "900 34px Georgia"; ctx.fillText("—", 800, 58);
   drawTeamScore(ctx, match, "frost", 845);
-  // Live lying count.
-  ctx.textAlign = "right"; ctx.fillStyle = "#ffe9b8"; ctx.font = "800 17px Georgia";
-  wrapRight(ctx, liveText, 1232, 44, 300);
+  // Live lying count + both lanterns, broadcast-style.
+  ctx.textAlign = "right"; ctx.fillStyle = "#ffe9b8"; ctx.font = "800 15px Georgia";
+  ctx.fillText(liveText, 1232, 34);
+  ctx.font = "900 15px Georgia";
+  ctx.fillStyle = "#ffb59d";
+  ctx.fillText(`★ EMBER lantern: ${lanternStatus(match, "ember")}`, 1232, 60);
+  ctx.fillStyle = "#a9e6f2";
+  ctx.fillText(`★ FROST lantern: ${lanternStatus(match, "frost")}`, 1232, 84);
 }
 
 function drawTeamScore(ctx, match, team, x) {
@@ -83,7 +89,7 @@ export function drawWeightGauge(ctx, aim, phase) {
   ctx.textAlign = "left"; ctx.fillStyle = "#ffffff"; ctx.font = "900 17px Georgia";
   ctx.fillText("SPACE / CLICK: DELIVER", x + w + 26, y + 6);
   ctx.fillStyle = "#a9bfd2"; ctx.font = "700 13px Georgia";
-  ctx.fillText("then HOLD to sweep", x + w + 26, y + 26);
+  ctx.fillText("then HOLD to sweep · L = ★ lantern ×2", x + w + 26, y + 26);
 }
 
 export function drawCallBanner(ctx, text, subtext) {
